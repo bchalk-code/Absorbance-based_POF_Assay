@@ -3,7 +3,8 @@ require(multcompView)
 library(readxl)
 
 #import excel file and change "excel_file_name" to the name of your file
-df <- read_excel("C:/Users/Bryan/OneDrive - University of Guelph/GvdM Summer work/FDC1 and PAD1/20250922 W_I_eBAT1_1848_R.xlsx")
+#df <- read_excel("C:/Users/Bryan/OneDrive - University of Guelph/GvdM Summer work/FDC1 and PAD1/20250922 W_I_eBAT1_1848_R.xlsx")
+df <- clean_df
 head(df)
 
 #list of strains
@@ -13,16 +14,16 @@ strainlist
 #summary data frame with means and standard deviation
 df2 <- df |> 
   group_by(Strain, Type) |> 
-  summarise(mean_abs = mean(A325),
-            sd_delta = sd(A325),   
+  summarise(mean_abs = mean(Measurements),
+            sd_delta = sd(Measurements),   
             n_delta = n(),   
-            SE_delta = sd(A325)/sqrt(n()))
+            SE_delta = sd(Measurements)/sqrt(n()))
 head(df2)
 
 #ANOVA TukeyHSD with compact letter display
 df_aov <- df |> 
   filter(Strain != "blank")
-df_aov <- aov(A325 ~ Strain, data = df_aov)
+df_aov <- aov(Measurements ~ Strain, data = df_aov)
 df_tukey <- TukeyHSD(df_aov)
 cld <- multcompLetters4(df_aov, df_tukey)
 cld
